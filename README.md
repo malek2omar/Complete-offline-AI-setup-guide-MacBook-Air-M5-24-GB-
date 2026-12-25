@@ -6,7 +6,7 @@ A native macOS setup for a private, offline AI assistant using Chinese and Ameri
 >
 > **Guide date:** 25 December 2026. Model sizes, software versions, and UI labels may change. The commands follow the linked official documentation; they have not been tested on a specific M5 MacBook Air.
 >
-> **Offline requirement:** The complete AI stack is intended to run with internet access disconnected after its installers, dependencies and model files have been downloaded. The online video tutorials and documentation are optional references, not runtime dependencies. If the Mac may never connect to the internet, prepare the software and models on a separate compatible staging machine and transfer them using an approved process.
+> **Offline requirement:** The complete AI stack is intended to run with internet access disconnected after its installers, dependencies and model files have been downloaded.  If the Mac may never connect to the internet, prepare the software and models on a separate compatible staging machine and transfer them using an approved process.
 
 > **Mainland China:** Start with the [ModelScope installation route](#mainland-china-setup-without-vpn-or-ollama-sign-in). No Ollama account or VPN is required for local operation. Initial downloads still require a reachable source or an approved offline transfer.
 
@@ -24,7 +24,6 @@ A native macOS setup for a private, offline AI assistant using Chinese and Ameri
   - [C6. Install Open WebUI](#c6-install-and-start-open-webui-using-the-china-package-mirror)
   - [C7. Verify offline operation](#c7-verify-operation-without-internet-or-vpn)
   - [C8. Fallback for inaccessible downloads or imports](#c8-fallback-when-an-installer-dependency-or-gguf-import-fails)
-- [Video tutorials](#video-tutorials)
 - [Phase 1 — Install Ollama and reasoning models](#phase-1--install-ollama-and-reasoning-models)
 - [Phase 2 — Install Open WebUI](#phase-2--install-open-webui)
 - [Phase 3 — Configure local RAG](#phase-3--configure-local-rag)
