@@ -30,7 +30,7 @@ ollama --version
 launchctl setenv OLLAMA_NO_CLOUD 1
 launchctl setenv OLLAMA_HOST "127.0.0.1:11434"
 launchctl setenv OLLAMA_NUM_PARALLEL 1
-launchctl setenv OLLAMA_CONTEXT_LENGTH 4096
+launchctl setenv OLLAMA_CONTEXT_LENGTH 16384
 ```
 
 Quit Ollama from the macOS menu bar, then reopen it:
@@ -46,6 +46,21 @@ curl http://127.0.0.1:11434/api/tags
 ```
 
 On a fresh installation, the expected response is `{"models":[]}`. Do not run `ollama serve` while the macOS app is already running; the app starts the local server automatically.
+
+### Ollama settings
+
+Open **Ollama → Settings** and confirm:
+
+| Setting | Required value |
+| --- | --- |
+| Ollama account | Not connected |
+| Cloud | Off (forced off by `OLLAMA_NO_CLOUD`) |
+| Auto-download updates | Off |
+| Expose Ollama to the network | Off |
+| Model location | Default local folder (`~/.ollama/models`) |
+| Context length | **16K (16,384 tokens)** |
+
+The 16K setting provides room for the 7,208-token request that previously exceeded the 4,096-token context limit in the Ollama chat interface. System instructions and conversation history count toward this limit, even when the visible message is short. If the error persists, confirm the slider is at 16K and reapply the context command above, quit Ollama, reopen it and start a new chat.
 
 ## 2. Install Python 3.12
 
@@ -232,7 +247,7 @@ Type `/bye`, then run:
 ollama stop qwen3.8-cn:27b
 ```
 
-The larger Qwen model may run slowly or use swap. Check Activity Monitor → Memory; if memory pressure becomes high, stop it and use GPT-OSS or Nanbeige. Check that each chat model provides coherent responses with the correct conversation formatting. GPT-OSS requires Harmony formatting; an imported GGUF is not guaranteed to have the same chat template or features as a registry package.
+The larger Qwen model may run slowly or use swap at 16K. Check Activity Monitor → Memory; if memory pressure becomes high, stop it. A shorter context (8K, or 4K for short Terminal chats) reduces memory use, provided the input and response fit. Otherwise use GPT-OSS or Nanbeige. Restore 16K for GPT-OSS when using the chat interface. Check that each chat model provides coherent responses with the correct conversation formatting. GPT-OSS requires Harmony formatting; an imported GGUF is not guaranteed to have the same chat template or features as a registry package.
 
 ### Qwen3 Embedding
 
@@ -281,7 +296,17 @@ serve --host 127.0.0.1 --port 8080
 Keep the Terminal open and visit **[http://127.0.0.1:8080](http://127.0.0.1:8080)**.
 
 1. Create a local administrator account if prompted. This account is stored in your local Open WebUI database; it is not an Ollama or online account.
-2. In Admin Panel → Settings → Connections, confirm that Ollama is connected to `http://127.0.0.1:11434` and no external model provider is enabled.
+2. Open **Admin Panel → Settings → Connections** and set the following:
+
+   | Connection / setting | Required value |
+   | --- | --- |
+   | `https://api.openai.com/v1` (OpenAI-Compatible / Chat Completions) | **Off** |
+   | `http://127.0.0.1:11434` (Ollama) | **On** |
+   | Advanced → OpenAI-Compatible | **Off** |
+   | Advanced → Ollama | **On** |
+
+   Do not enable external Chat Completions connections or enter an OpenAI API key. Leave the local Ollama connection enabled so that Open WebUI can still chat with the installed models.
+
 3. Select `gpt-oss-cn:20b` and test a new conversation. The other installed chat models should also be available.
 
 ## 9. Configure local RAG
@@ -343,9 +368,9 @@ Both services should listen only on local addresses, not on wildcard addresses s
 
 ## References
 
-- [Ollama — macOS installation and local configuration](https://docs.ollama.com/macos) · [FAQ](https://docs.ollama.com/faq) · [GGUF import](https://docs.ollama.com/import)
+- [Ollama — macOS installation and local configuration](https://docs.ollama.com/macos) · [FAQ](https://docs.ollama.com/faq) · [Context length](https://docs.ollama.com/context-length) · [GGUF import](https://docs.ollama.com/import)
 - [ModelScope CLI](https://www.modelscope.ai/docs/sdk/cli)
 - [Tsinghua PyPI mirror](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/)
 - [Open WebUI — Quick Start](https://docs.openwebui.com/getting-started/quick-start/) · [Environment settings](https://docs.openwebui.com/reference/env-configuration/) · [Offline mode](https://docs.openwebui.com/tutorials/maintenance/offline-mode/)
 
-**Guide status (25 December 2026):** The three Chinese model downloads were confirmed on the target Mac, and the corrected GPT-OSS download was confirmed to have started. Completion of GPT-OSS, all model imports, Open WebUI installation and the offline RAG test still need to be verified on the Mac.
+**Guide status (25 December 2026):** All four downloads and Ollama imports were confirmed on the target Mac, and the Ollama and Open WebUI settings shown above were observed. Successful local chat with each model, embedding generation and the disconnected RAG test still need to be confirmed.
